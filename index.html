@@ -977,6 +977,17 @@ function projArt(p) {
     s += '<text class="a-t" x="40" y="206">160K+ telemetry records, 4 factories</text>';
     return wrapArt(s, 'Four factories sending telemetry');
   }
+  if (id === 'flight-api') {
+    const rows = [['GET', '/flight_test', '200', 'list all'], ['GET', '/flight_test/99', '404', 'not found'], ['POST', '/flight_test', '201', 'created'], ['POST', 'duration = 0', '422', 'rejected'], ['PUT', '/flight_test/2', '200', 'updated'], ['DELETE', '/flight_test/80', '200', 'removed']];
+    rows.forEach((r, i) => {
+      const y = 38 + i * 30, bad = r[2] === '404' || r[2] === '422';
+      s += '<rect x="30" y="' + (y - 16) + '" width="340" height="24" fill="#11233F" stroke="' + (bad ? '#6CC4D8' : 'rgba(217,182,110,.55)') + '" stroke-width="1"/>';
+      s += '<text class="a-t" x="40" y="' + y + '" style="font-weight:600">' + r[0] + '</text><text class="a-s" x="114" y="' + y + '">' + esc(r[1]) + '</text>';
+      s += '<text class="a-t" x="262" y="' + y + '" style="font-weight:600" fill="' + (bad ? '#A9E0EC' : '#EBD5A4') + '">' + r[2] + '</text><text class="a-s" x="298" y="' + y + '">' + r[3] + '</text>';
+    });
+    s += '<text class="a-s" x="30" y="226">Real requests and status codes from my own tests</text>';
+    return wrapArt(s, 'Six test requests to the flight test records API with their status codes: 200, 404, 201, 422, 200, 200');
+  }
   // clusters: customer segments and simulations
   const R = rng(id.length * 911 + 7), k = id === 'rfm' ? 7 : 3; const cols = ['#6CC4D8', '#D9B66E', '#A9E0EC', '#EBD5A4', '#5AA9BC', '#B8913F', '#DDE3EE'];
   const POS = [[80, 60], [200, 50], [320, 70], [130, 135], [255, 125], [345, 160], [70, 170]];
